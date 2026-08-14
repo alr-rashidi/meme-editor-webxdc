@@ -6,23 +6,16 @@
 **Meme Editor** is a [webxdc](https://webxdc.org) app that runs inside **Delta Chat**, letting you caption images and animated GIFs right on your device before you share them:
 
 - 🖼️ **Image or GIF** — pick any image or animated GIF from your device and add captions.
-- ✍️ **Text Layers** — add multiple text layers, each styled and positioned individually.
-- 🎚️ **Full Styling** — per-layer font, weight, size, color, background (color, opacity, padding, corner radius or full-width strip) and shadow.
-- 🎯 **Easy Positioning** — drag text to anywhere on the image, snap to top/middle/bottom, or nudge it with the D-pad.
-- 🎞️ **Animated GIFs** — captions are rendered onto every frame, and the output stays an animated GIF.
+- ✍️ **Multiple text layers** — add any number of captions, each with its own style and position.
+- 🎚️ **Full styling** — per-layer font, weight, size, color, background (color, opacity, padding, corner radius or full-width strip) and shadow.
+- 🎯 **Easy positioning** — drag text to anywhere on the image, snap to top/middle/bottom, or nudge it 10px at a time with the D-pad.
+- 📦 **Client-side editing** — images never leave your device; everything runs in your browser with no server.
+- ⏳ **Progress indicator** — shows rendering progress while processing GIFs.
+- ⬇️ **Download or share** — download the result as PNG/GIF, or send it straight to a chat as a webxdc update.
 
 ## Screenshot
 
 ![screenshot](./git-assets/screenshot.webp)
-
-## Features
-
-- **Client-side editing** - Images never leave your device; everything runs in your browser with no server
-- **Multiple text layers** - Add any number of captions, each with its own style and position
-- **Drag, snap & nudge** - Position text by dragging, one-tap top/middle/bottom placement, or 10px D-pad adjustments
-- **Animated GIF support** - Text is composited onto every frame of a GIF, with automatic color quantization
-- **Progress indicator** - Shows rendering progress while processing GIFs
-- **Download or share** - Download the result as PNG/GIF, or send it straight to a chat as a webxdc update
 
 ## Development
 
