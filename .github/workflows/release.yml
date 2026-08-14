@@ -21,10 +21,10 @@ jobs:
         run: |
           if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
             VERSION="${GITHUB_REF_NAME#v}"
-            XDC_NAME="Image-Compressor-${VERSION}.xdc"
+            XDC_NAME="Meme-editor-${VERSION}.xdc"
           else
             VERSION="dev"
-            XDC_NAME="Image-Compressor-dev.xdc"
+            XDC_NAME="Meme-editor-dev.xdc"
           fi
 
           {
