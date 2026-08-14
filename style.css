@@ -1,0 +1,400 @@
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#fffbe6, #121212);
+  --bg1: light-dark(#ffffff, #1e1e1e);
+  --bg2: light-dark(#fff066, #2d2d2d);
+  --bg3: light-dark(#ffe600, #3d3d3d);
+  --bg-input: light-dark(#ffffff, #181818);
+
+  --color: light-dark(#000000, #ffffff);
+  --color-muted: light-dark(#000000, #cccccc);
+  --color-label: light-dark(#000000, #e0e0e0);
+  --color-btn: #000000;
+  
+  --primary: #ffe600;
+  --color-accent: #00f0ff;
+  --danger: #ff4d4d;
+
+  --checker-a: light-dark(#f0f0f0, #222222);
+  --checker-b: light-dark(#e0e0e0, #181818);
+
+  --stroke: light-dark(#ffffff, #000000);
+  --border-width: 3px;
+  --shadow-offset: 4px;
+  --shadow-color: light-dark(#ffffff, #000000);
+  --shadow: var(--shadow-offset) var(--shadow-offset) 0px var(--shadow-color);
+
+  --radius: 8px;
+  --radius-sm: 5px;
+  --radius-lg: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--color);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-weight: 600;
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* --- Topbar --- */
+.topbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 20px;
+  background: var(--bg1);
+  border-bottom: var(--border-width) solid var(--stroke);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  flex-wrap: wrap;
+}
+
+/* --- Buttons --- */
+.btn {
+  background: var(--bg1);
+  color: var(--color);
+  border: var(--border-width) solid var(--stroke);
+  box-shadow: var(--shadow);
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  user-select: none;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s;
+}
+
+.btn:hover {
+  background: var(--bg2);
+  transform: translate(-2px, -2px);
+  box-shadow: calc(var(--shadow-offset) + 2px) calc(var(--shadow-offset) + 2px) 0px var(--shadow-color);
+}
+
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--shadow-color);
+}
+
+.btn.primary {
+  background: var(--primary);
+  color: var(--color-btn);
+}
+
+.btn.accent {
+  background: var(--color-accent);
+  color: var(--color-btn);
+}
+
+.btn.danger {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.btn[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: var(--shadow) !important;
+  filter: grayscale(0.8);
+}
+
+/* --- Main Layout --- */
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  gap: 20px;
+  padding: 20px;
+}
+
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Stage Area --- */
+.stage-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.stage {
+  position: relative;
+  margin: 0 auto;
+  background: repeating-conic-gradient(var(--checker-a) 0 25%, var(--checker-b) 0 50%) 50% / 24px 24px;
+  border: var(--border-width) solid var(--stroke);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+  max-width: 100%;
+}
+
+.stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.text-layer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  cursor: grab;
+  white-space: pre;
+  unicode-bidi: plaintext;
+  touch-action: none;
+  line-height: 1.3;
+  text-align: center;
+  font-weight: 700;
+  border: 2px dashed transparent;
+}
+
+.text-layer.selected {
+  /* border: var(--border-width) solid var(--stroke); */
+  /* background: var(--primary); */
+  /* color: #000; */
+  /* box-shadow: 3px 3px 0px #000; */
+  border-color: var(--primary);
+}
+
+.text-layer:active {
+  cursor: grabbing;
+}
+
+.bg-strip {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300%;
+  pointer-events: none;
+}
+
+/* --- Progress Bar --- */
+.progress {
+  position: absolute;
+  inset: auto 0 12px 0;
+  margin: 0 auto;
+  width: 85%;
+  max-width: 400px;
+  background: var(--bg1);
+  border: var(--border-width) solid var(--stroke);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+#progress-bar {
+  height: 10px;
+  background: var(--color-accent);
+  border: 2px solid var(--stroke);
+  width: 0%;
+  border-radius: 4px;
+  margin-bottom: 6px;
+  transition: width 0.2s ease-in-out;
+}
+
+/* --- Panel & Controls --- */
+.panel {
+  position: relative;
+  background: var(--bg1);
+  border: var(--border-width) solid var(--stroke);
+  box-shadow: 6px 6px 0px var(--shadow-color);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+}
+
+.panel h3 {
+  margin: 16px 0 8px;
+  font-size: 13px;
+  text-transform: uppercase;
+  font-weight: 900;
+  color: var(--color);
+  letter-spacing: 0.06em;
+  border-bottom: 2px solid var(--stroke);
+  padding-bottom: 4px;
+}
+
+.panel h3:first-child {
+  margin-top: 0;
+}
+
+.panel label {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--color-label);
+  margin-bottom: 8px;
+}
+
+.panel input[type="number"],
+.panel input[type="text"],
+.panel input:not([type]),
+.panel select,
+.panel textarea {
+  width: 100%;
+  margin-top: 4px;
+  background: var(--bg-input);
+  border: var(--border-width) solid var(--stroke);
+  color: var(--color);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  box-shadow: 2px 2px 0px var(--shadow-color);
+  outline: none;
+}
+
+.panel input[type="number"]:focus,
+.panel input[type="text"]:focus,
+.panel select:focus,
+.panel textarea:focus {
+  background: var(--bg2);
+  box-shadow: 3px 3px 0px var(--shadow-color);
+}
+
+.panel input[type="color"] {
+  width: 100%;
+  height: 38px;
+  padding: 2px;
+  margin-top: 4px;
+  background: var(--bg-input);
+  border: var(--border-width) solid var(--stroke);
+  border-radius: var(--radius-sm);
+  box-shadow: 2px 2px 0px var(--shadow-color);
+  cursor: pointer;
+}
+
+.panel input[type="range"] {
+  width: 100%;
+  margin-top: 6px;
+  accent-color: var(--primary);
+}
+
+.panel #panel-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(2px);
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font-weight: 800;
+  user-select: none;
+  transition: 0.2s;
+  opacity: 0;
+  pointer-events: none;
+  border-radius: calc(var(--radius-lg) - 3px);
+}
+
+.panel.hide #panel-overlay {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.row > label {
+  margin-bottom: 6px;
+}
+
+/* --- Position Grid & D-Pad --- */
+.pos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.pbtn {
+  background: var(--bg1);
+  border: var(--border-width) solid var(--stroke);
+  box-shadow: 2px 2px 0px var(--shadow-color);
+  color: var(--color);
+  padding: 8px 4px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 800;
+  transition: 0.1s;
+}
+
+.pbtn:hover {
+  background: var(--primary);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px var(--shadow-color);
+}
+
+.pbtn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px var(--shadow-color);
+}
+
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 46px);
+  grid-template-rows: repeat(3, 46px);
+  gap: 6px;
+  justify-content: center;
+  margin: 10px auto 6px;
+}
+
+.d {
+  background: var(--bg1);
+  border: var(--border-width) solid var(--stroke);
+  box-shadow: 3px 3px 0px var(--shadow-color);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.1s;
+}
+
+.d:hover:not([disabled]) {
+  background: var(--primary);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--shadow-color);
+}
+
+.d:active:not([disabled]) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--shadow-color);
+}
+
+.d.up { grid-column: 2; grid-row: 1; }
+.d.left { grid-column: 1; grid-row: 2; }
+.d.right { grid-column: 3; grid-row: 2; }
+.d.down { grid-column: 2; grid-row: 3; }

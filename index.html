@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>MemeEditor</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <label class="btn primary">
+      <input id="file" type="file" accept="image/gif,image/*" hidden />
+      Choose GIF or Image
+    </label>
+    <button id="add-text" class="btn" disabled>Add Text</button>
+    <button id="download" class="btn accent" disabled hidden>Download</button>
+    <button id="send-chat" class="btn" disabled hidden>Send to Chat</button>
+  </header>
+
+  <main>
+    <section class="stage-wrap">
+      <div id="stage" class="stage">
+        <img id="preview" alt="" />
+        <!-- text layers appended here -->
+      </div>
+      <div id="progress" class="progress" hidden><div id="progress-bar"></div><span id="progress-label">Rendering…</span></div>
+    </section>
+
+    <section class="panel hide" id="panel">
+        <div id="panel-overlay">Select a text to use panel</div>
+      <h3>Quick Position</h3>
+      <div class="pos-grid">
+        <button data-pos="tc" class="pbtn">Top</button>
+        <button data-pos="mc" class="pbtn">Middle</button>
+        <button data-pos="bc" class="pbtn">Bottom</button>
+      </div>
+
+      <h3>D-Pad (10px per click)</h3>
+      <div class="dpad">
+        <button class="d up"    data-dir="up">▲</button>
+        <button class="d left"  data-dir="left">◀</button>
+        <button class="d right" data-dir="right">▶</button>
+        <button class="d down"  data-dir="down">▼</button>
+      </div>
+
+      <h3>Text</h3>
+      <label>Content<textarea id="t-text" rows="2">Sample text</textarea></label>
+      <div class="row">
+        <label>Font
+          <input id="t-font" list="font-suggestions" value="sans-serif" />
+          <datalist id="font-suggestions">
+            <option value="sans-serif"></option>
+            <option value="serif"></option>
+            <option value="monospace"></option>
+            <option value="cursive"></option>
+            <option value="fantasy"></option>
+            <option value="system-ui"></option>
+            <option value="Arial, sans-serif"></option>
+            <option value="Helvetica, sans-serif"></option>
+            <option value="Tahoma, sans-serif"></option>
+            <option value="Verdana, sans-serif"></option>
+            <option value="Georgia, serif"></option>
+            <option value="'Times New Roman', serif"></option>
+            <option value="'Courier New', monospace"></option>
+            <option value="Impact, sans-serif"></option>
+            <option value="'Comic Sans MS', cursive"></option>
+          </datalist>
+        </label>
+        <label>Weight
+          <select id="t-weight">
+            <option value="400">Regular</option>
+            <option value="600" selected>Semi-bold</option>
+            <option value="800">Bold</option>
+            <option value="900">Black</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Size <input id="t-size" type="number" min="8" max="200" value="28" /></label>
+        <label>Color <input id="t-color" type="color" value="#ffffff" /></label>
+      </div>
+
+      <h3>Text Background</h3>
+      <div class="row">
+        <label>Color <input id="t-bg" type="color" value="#000000" /></label>
+        <label>Opacity <input id="t-bg-alpha" type="range" min="0" max="1" step="0.05" value="1" /></label>
+      </div>
+      <div class="row">
+        <label>Padding <input id="t-pad" type="number" min="0" max="60" value="8" /></label>
+        <label>Corner radius <input id="t-radius" type="number" min="0" max="60" value="8" /></label>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;margin-top:8px">
+        <input id="t-fullbg" type="checkbox" style="width:auto;margin:0" />
+        Full-width background strip
+      </label>
+
+      <h3>Text Shadow</h3>
+      <div class="row">
+        <label>X <input id="t-sx" type="number" value="1" /></label>
+        <label>Y <input id="t-sy" type="number" value="1" /></label>
+        <label>Blur <input id="t-sb" type="number" min="0" value="3" /></label>
+        <label>Color <input id="t-sc" type="color" value="#000000" /></label>
+      </div>
+
+      <button id="remove-text" class="btn danger" style="margin-top:12px">Remove selected text</button>
+    </section>
+  </main>
+
+  <script src="./libraries/omggif.js"></script>
+  <script src="./libraries/gif.js"></script>
+  <script src="./webxdc.js" onerror="void 0"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
